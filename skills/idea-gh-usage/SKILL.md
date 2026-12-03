@@ -149,8 +149,11 @@ idea-gh --version
 | `cdk-app` | `gds-idea-app-{name}` | `cdk.json` | `dev` (plus `prod`) | `dev`: PR, 1 approval from `gds-idea-ds`, squash only. `prod`: PR, 1 approval from `gds-idea-senior-ds`, merge only. |
 | `python-package` | `gds-idea-pkg-{name}` | `pyproject.toml` | `main` | PR, 1 approval from `gds-idea-ds`, squash only |
 | `econ` | `gds-idea-econ-{name}` | (none, pass `--type econ`) | `main` | PR, no approvals required |
+| `general` | `gds-idea-{name}` | (none, pass `--type general`) | `main` | PR, 1 approval (no specific team), squash only |
 
 Detection checks the types in the order above and the first marker file found wins, so a CDK app (which also has a `pyproject.toml`) is detected as `cdk-app`. Use `--type` to override; `pkg` is accepted as short for `python-package`.
+
+`general` is the catch-all for repos that are not a CDK app, a Python package, or an econ model -- for example a shared template or docs-only repo such as `gds-idea-workflows-catalogue`. It has no marker file, so it is never auto-detected: always pass `--type general` explicitly.
 
 Repos that do not follow the naming pattern, such as the older `gds-idea-app-kit` and `gds-idea-gh-kit`, fail the naming check. That is expected and cannot be auto-fixed.
 
@@ -224,7 +227,7 @@ None of the types' marker files were found. Either add the marker file (for exam
 
 ### "Unknown repo type '<type>'"
 
-`--type` must be one of the types in the config (`cdk-app`, `python-package`, `econ`) or the alias `pkg`.
+`--type` must be one of the types in the config (`cdk-app`, `python-package`, `econ`, `general`) or the alias `pkg`.
 
 ### Config validation errors
 

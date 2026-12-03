@@ -17,7 +17,7 @@ def test_load_bundled_config():
     assert len(config.repo_types) > 0
     assert len(config.repo_prefixes) > 0
     # Each repo type should have detection files (except name-only types like econ)
-    name_only_types = {"econ"}
+    name_only_types = {"econ", "general"}
     for type_name, type_config in config.repo_types.items():
         if type_name not in name_only_types:
             assert len(type_config.detection_files) > 0, f"{type_name} has no detection_files"

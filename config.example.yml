@@ -60,7 +60,7 @@ repo_types:
         allowed_merge_methods: [merge]
 
   python-package:
-    naming_pattern: "gds-idea-{name}"
+    naming_pattern: "gds-idea-pkg-{name}"
     detection_files: [pyproject.toml]
     default_branch: main
     required_workflows: [lint.yml, test.yml]
@@ -98,3 +98,21 @@ repo_types:
         bypass_teams: [gds-idea-super-admin]
         bypass_mode: pull_request
         allowed_merge_methods: [merge, squash]
+
+  general:                                 # catch-all for repos that aren't cdk-app/python-package/econ
+    naming_pattern: "gds-idea-{name}"
+    detection_files: []                     # never auto-detected, always pass --type general
+    default_branch: main
+    required_workflows: []
+    branch_protection:
+      main:
+        require_pr: true
+        required_approvals: 1
+        dismiss_stale_reviews: true
+        require_linear_history: true
+        required_review_teams: []
+        prevent_deletion: true
+        prevent_force_push: true
+        bypass_teams: [gds-idea-super-admin]
+        bypass_mode: pull_request
+        allowed_merge_methods: [squash]

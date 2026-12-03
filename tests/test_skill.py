@@ -115,4 +115,9 @@ def test_the_teams_and_labels_the_tool_manages_are_named_in_the_skill():
 
 
 def test_the_skill_does_not_carry_the_old_naming_pattern():
-    assert "gds-idea-{name}`" not in _skill_text().replace("gds-idea-app-{name}", "").replace("gds-idea-pkg-{name}", "")
+    """No stale mention of the bare 'gds-idea-{name}' pattern outside of types that legitimately use it."""
+    config = load_config()
+    text = _skill_text()
+    for repo_type in config.repo_types.values():
+        text = text.replace(f"`{repo_type.naming_pattern}`", "")
+    assert "gds-idea-{name}`" not in text
